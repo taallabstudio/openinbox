@@ -3,9 +3,9 @@
 import { Hono } from 'hono';
 import type { AppBindings } from '../types';
 import { intParam } from '../lib/validate';
-import { handleBrevoWebhook, handleMailjetWebhook, handleResendWebhook } from '../services/webhooks';
+import { handleBrevoWebhook, handleMailjetWebhook, handleResendWebhook } from '../services/webhooks';\nimport { trackdelivery } from './trackdelivery';
 
-export const webhooks = new Hono<AppBindings>();
+export const webhooks = new Hono<AppBindings>();\n\nwebhooks.route('/trackdelivery', trackdelivery);
 
 webhooks.post('/resend/:id', async (c) => {
   await handleResendWebhook(c.env, intParam(c, 'id'), c.req.raw);

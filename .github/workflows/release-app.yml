@@ -4,24 +4,37 @@ on:
   push:
     tags:
       - "app-v*"
-  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   desktop:
-    name: Desktop - ${{ matrix.platform }}
+    name: Desktop - ${{ matrix.platform }} - ${{ matrix.arch }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - platform: Windows
             os: windows-latest
+            arch: x64
+            args: ""
+            rust-targets: ""
           - platform: macOS
             os: macos-latest
+            arch: Apple-Silicon
+            args: "--target aarch64-apple-darwin"
+            rust-targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+          - platform: macOS
+            os: macos-latest
+            arch: Intel
+            args: "--target x86_64-apple-darwin"
+            rust-targets: "aarch64-apple-darwin,x86_64-apple-darwin"
           - platform: Linux
             os: ubuntu-22.04
+            arch: x64
+            args: ""
+            rust-targets: ""
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -37,41 +50,52 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y             libwebkit2gtk-4.1-dev             build-essential             curl             wget             file             libxdo-dev             libssl-dev             librsvg2-dev             patchelf
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            build-essential \
+            curl wget file \
+            libxdo-dev \
+            libssl-dev \
+            librsvg2-dev \
+            patchelf \
+            xdg-utils
 
       - name: Install frontend dependencies
         run: npm ci
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-targets }}
 
       - name: Cache Rust
         uses: swatinem/rust-cache@v2
         with:
           workspaces: src-tauri -> target
 
-      - name: Build and publish release assets
-        uses: tauri-apps/tauri-action@v0
+      - name: Build and publish desktop installers
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "TAAL LAB Mail ${{ github.ref_name }}"
           releaseBody: |
-            Official TAAL LAB Mail desktop application.
+            Official TAAL LAB Mail application.
 
-            Downloads:
-            - Windows: MSI or NSIS installer
-            - macOS: DMG
-            - Linux: AppImage, DEB or RPM
+            - Windows: MSI installer and NSIS setup
+            - macOS: DMG for Apple Silicon and Intel
+            - Linux: AppImage, DEB and RPM
 
-            The application connects securely to https://mail.taallab.in.
-          releaseDraft: false
+            The app securely connects to https://mail.taallab.in.
+          releaseDraft: true
           prerelease: false
-          projectPath: .
+          args: ${{ matrix.args }}
 
   android:
     name: Android APK
+    needs: desktop
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
@@ -86,10 +110,10 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Setup Rust
+      - name: Setup Rust and Android targets
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android, armv7-linux-androideabi, i686-linux-android, x86_64-linux-android
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -100,25 +124,29 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Tauri CLI
-        run: cargo install tauri-cli --version "^2" --locked
+      - name: Install Android NDK
+        run: sdkmanager "ndk;27.0.12077973"
 
       - name: Initialize Android project
-        run: cargo tauri android init
+        run: cargo install tauri-cli --version "^2" --locked && cargo tauri android init
 
-      - name: Build Android APK
-        run: cargo tauri android build --apk
-
-      - name: Upload Android APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: taal-lab-mail-android-apk
-          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
-          if-no-files-found: error
-
-      - name: Attach Android APK to GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Build and publish Android APK
+        uses: tauri-apps/tauri-action@v1
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release upload "${GITHUB_REF_NAME}" src-tauri/gen/android/app/build/outputs/apk/**/*.apk --clobber
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          mobile: android
+          args: "--apk"
+          tagName: ${{ github.ref_name }}
+          releaseName: "TAAL LAB Mail ${{ github.ref_name }}"
+          releaseBody: |
+            Official TAAL LAB Mail application.
+
+            - Windows: MSI and NSIS
+            - macOS: DMG (Apple Silicon and Intel)
+            - Linux: AppImage, DEB and RPM
+            - Android: APK
+
+            The app securely connects to https://mail.taallab.in.
+          releaseDraft: true
+          prerelease: false

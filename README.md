@@ -43,6 +43,14 @@ No per-seat fees, no servers to run, no vendor holding your mail.
 - [Contributing](#contributing)
 - [License](#license)
 
+## TAAL LAB Mail applications
+
+Install the official TAAL LAB Mail desktop app from the [GitHub Releases page](https://github.com/taallabstudio/openinbox/releases/latest).
+
+The cross-platform client is built from the existing webmail interface and connects to [mail.taallab.in](https://mail.taallab.in). Release builds target Windows, macOS (Apple Silicon and Intel), Linux and Android. iOS distribution requires Apple signing and App Store/TestFlight setup.
+
+See [APP-RELEASES.md](APP-RELEASES.md) for build and distribution details.
+
 ## Why OpenInbox
 
 Business email usually costs a few dollars per user per month, every month. OpenInbox gives you the same thing for free: one Cloudflare Worker and one D1 database, deployed into **your** Cloudflare account with a single click. You own the data and the domains, and adding the tenth or the hundredth user costs nothing.

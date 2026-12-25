@@ -12,7 +12,7 @@ export interface Env {
   BREVO_API_BASE?: string;
   MAILJET_API_BASE?: string;
   GITHUB_API_BASE?: string;
-  WORKER_NAME?: string;
+  WORKER_NAME?: string;\n  // Shared bearer token for the TrackDelivery transactional mail integration.\n  TRACKDELIVERY_API_TOKEN?: string;
 }
 
 declare global {

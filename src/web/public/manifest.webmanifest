@@ -1,16 +1,16 @@
 {
-  "name": "OpenInbox",
-  "short_name": "OpenInbox",
-  "description": "Your own email, on your own domains.",
+  "name": "TAAL LAB Mail",
+  "short_name": "TAAL LAB Mail",
+  "description": "TAAL LAB business email.",
   "start_url": "/mail",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f7f8",
-  "theme_color": "#4f46e5",
+  "background_color": "#0e0f0b",
+  "theme_color": "#89a63a",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "https://raw.githubusercontent.com/taallabstudio/webpage/main/public/logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://raw.githubusercontent.com/taallabstudio/webpage/main/public/logo.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

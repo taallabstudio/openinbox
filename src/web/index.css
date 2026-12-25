@@ -7,60 +7,58 @@
 /* Design tokens. Components use these through the Tailwind theme below, so light and dark
    themes are just two sets of variables. */
 :root {
-  --bg: #f5f5ef;
+  --bg: #f4f6f8;
   --surface: #ffffff;
-  --surface-2: #eceee5;
-  --surface-3: #e2e5d9;
-  --border: #dfe3d5;
-  --border-strong: #c7cdb8;
-  --text: #202319;
-  --text-muted: #626957;
-  --text-faint: #89917b;
-  --primary: #789333;
-  --primary-hover: #647d2b;
-  --primary-soft: #edf1df;
+  --surface-2: #f5f7f8;
+  --surface-3: #edf5fd;
+  --border: #e4e7eb;
+  --border-strong: #d1d8e0;
+  --text: #1d2229;
+  --text-muted: #5b6470;
+  --text-faint: #89939f;
+  --primary: #0068c9;
+  --primary-hover: #0056a8;
+  --primary-soft: #edf5fd;
   --primary-fg: #ffffff;
-  /* Primary as text on soft backgrounds (active nav, links). */
-  --primary-text: #526b25;
+  --primary-text: #0056a8;
   --danger: #d92d20;
   --danger-soft: #fdeceb;
-  --success: #137a3f;
-  --success-soft: #e6f5ec;
+  --success: #27b866;
+  --success-soft: #e6f7ed;
   --warning: #b25a06;
   --warning-soft: #fdf3e2;
-  --ring: rgb(137 166 58 / 0.42);
-  --scrim: rgb(22 22 29 / 0.28);
-  /* Background behind mail bodies, which are written for white. */
+  --ring: rgb(0 104 201 / 0.42);
+  --scrim: rgb(22 28 36 / 0.32);
   --reading: #ffffff;
-  --shadow: 0 1px 2px rgb(16 16 24 / 0.05), 0 1px 3px rgb(16 16 24 / 0.06);
-  --shadow-lg: 0 16px 40px -12px rgb(16 16 24 / 0.22), 0 4px 12px -4px rgb(16 16 24 / 0.1), 0 0 0 1px rgb(16 16 24 / 0.04);
+  --shadow: 0 1px 2px rgb(16 24 32 / 0.05), 0 1px 3px rgb(16 24 32 / 0.06);
+  --shadow-lg: 0 16px 40px -12px rgb(16 24 32 / 0.22), 0 4px 12px -4px rgb(16 24 32 / 0.1), 0 0 0 1px rgb(16 24 32 / 0.04);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0e0f0b;
-  --surface: #161814;
-  --surface-2: #1d2119;
-  --surface-3: #272c21;
-  --border: #30352a;
-  --border-strong: #424a37;
-  --text: #f5f5ef;
-  --text-muted: #a5ac9b;
-  --text-faint: #777f6d;
-  --primary: #89a63a;
-  --primary-hover: #a0b95a;
-  --primary-soft: #252d1b;
+  --bg: #10151c;
+  --surface: #171f29;
+  --surface-2: #202b38;
+  --surface-3: #29394b;
+  --border: #2e3c4c;
+  --border-strong: #43566b;
+  --text: #f3f6f9;
+  --text-muted: #b1bdc9;
+  --text-faint: #8493a3;
+  --primary: #55a4ed;
+  --primary-hover: #83bdf3;
+  --primary-soft: #18334d;
   --primary-fg: #ffffff;
-  --primary-text: #b3cc78;
+  --primary-text: #a8d3fb;
   --danger: #f87171;
   --danger-soft: #351719;
-  --success: #4ade80;
-  --success-soft: #10301c;
+  --success: #4bd38a;
+  --success-soft: #123021;
   --warning: #fbbf24;
   --warning-soft: #32260e;
-  --ring: rgb(137 166 58 / 0.5);
-  --scrim: rgb(0 0 0 / 0.55);
-  --reading: #18181f;
+  --ring: rgb(85 164 237 / 0.5);
+  --scrim: rgb(0 0 0 / 0.58);
+  --reading: #171f29;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-lg: 0 20px 48px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
   color-scheme: dark;
@@ -111,7 +109,7 @@
   --color-warning-soft: var(--warning-soft);
   --shadow-card: var(--shadow);
   --shadow-pop: var(--shadow-lg);
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-sans: 'Roboto', Inter, 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }
 

@@ -7,28 +7,28 @@
 /* Design tokens. Components use these through the Tailwind theme below, so light and dark
    themes are just two sets of variables. */
 :root {
-  --bg: #f6f6f8;
+  --bg: #f5f5ef;
   --surface: #ffffff;
-  --surface-2: #f1f1f4;
-  --surface-3: #e8e8ed;
-  --border: #e5e5ea;
-  --border-strong: #d2d2da;
-  --text: #16161d;
-  --text-muted: #5b5b68;
-  --text-faint: #8a8a97;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: #eef0ff;
+  --surface-2: #eceee5;
+  --surface-3: #e2e5d9;
+  --border: #dfe3d5;
+  --border-strong: #c7cdb8;
+  --text: #202319;
+  --text-muted: #626957;
+  --text-faint: #89917b;
+  --primary: #789333;
+  --primary-hover: #647d2b;
+  --primary-soft: #edf1df;
   --primary-fg: #ffffff;
   /* Primary as text on soft backgrounds (active nav, links). */
-  --primary-text: #4338ca;
+  --primary-text: #526b25;
   --danger: #d92d20;
   --danger-soft: #fdeceb;
   --success: #137a3f;
   --success-soft: #e6f5ec;
   --warning: #b25a06;
   --warning-soft: #fdf3e2;
-  --ring: rgb(79 70 229 / 0.42);
+  --ring: rgb(137 166 58 / 0.42);
   --scrim: rgb(22 22 29 / 0.28);
   /* Background behind mail bodies, which are written for white. */
   --reading: #ffffff;
@@ -38,27 +38,27 @@
 }
 
 .dark {
-  --bg: #0d0d11;
-  --surface: #15151b;
-  --surface-2: #1c1c24;
-  --surface-3: #25252e;
-  --border: #25252e;
-  --border-strong: #363641;
-  --text: #ededf2;
-  --text-muted: #a1a1ae;
-  --text-faint: #6e6e7c;
-  --primary: #7c74ff;
-  --primary-hover: #918aff;
-  --primary-soft: #221f47;
+  --bg: #0e0f0b;
+  --surface: #161814;
+  --surface-2: #1d2119;
+  --surface-3: #272c21;
+  --border: #30352a;
+  --border-strong: #424a37;
+  --text: #f5f5ef;
+  --text-muted: #a5ac9b;
+  --text-faint: #777f6d;
+  --primary: #89a63a;
+  --primary-hover: #a0b95a;
+  --primary-soft: #252d1b;
   --primary-fg: #ffffff;
-  --primary-text: #b3aeff;
+  --primary-text: #b3cc78;
   --danger: #f87171;
   --danger-soft: #351719;
   --success: #4ade80;
   --success-soft: #10301c;
   --warning: #fbbf24;
   --warning-soft: #32260e;
-  --ring: rgb(124 116 255 / 0.5);
+  --ring: rgb(137 166 58 / 0.5);
   --scrim: rgb(0 0 0 / 0.55);
   --reading: #18181f;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4);

@@ -95,7 +95,7 @@ jobs:
             - Linux: AppImage, DEB and RPM
 
             The app securely connects to https://mail.taallab.in.
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
 
@@ -154,5 +154,5 @@ jobs:
             - Android: APK
 
             The app securely connects to https://mail.taallab.in.
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false

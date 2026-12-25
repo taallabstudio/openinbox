@@ -1,4 +1,4 @@
-const LOGO_URL = 'https://raw.githubusercontent.com/taallabstudio/webpage/main/public/logo.png';
+const LOGO_URL = 'https://taallab.in/logo.png?v=2';
 
 export function LogoMark({ size = 28 }: { size?: number }) {
   return (
